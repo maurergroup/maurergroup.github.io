@@ -2,7 +2,7 @@
 name: "Dr. Shayantan Chaudhuri"
 role: "Research Fellow in Computational Electrochemistry and Sub-Group Leader"
 email: "shay.chaudhuri.2@warwick.ac.uk"
-order: 10
+order: 4
 image: /images/shayantan-chaudhuri.jpg
 locations: ["uk"]
 researchAreas:

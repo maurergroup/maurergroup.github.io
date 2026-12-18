@@ -31,8 +31,17 @@ const relatedPublications = allPublications
 // Get team members assigned to this research area
 const allTeamMembers = await getCollection('team');
 const assignedTeamMembers = allTeamMembers
-  .filter(member => member.data.researchAreas?.includes(area.slug))
-  .sort((a, b) => a.data.order - b.data.order);
+  .filter(member => {
+    // Match this area's slug plus any aliases (e.g. ESML also pulls in machine-learning / electronic-structure)
+    const slugs = [area.slug, ...(area.data.aliases ?? [])];
+    return member.data.researchAreas?.some(a => slugs.includes(a));
+  })
+  .sort((a, b) => {
+    // Members listed in `leads` come first (in listed order), then everyone by `order`
+    const leads = area.data.leads ?? [];
+    const rank = (m) => (leads.includes(m.slug) ? leads.indexOf(m.slug) : leads.length);
+    return rank(a) - rank(b) || a.data.order - b.data.order;
+  });
 ---
 
 <Layout title={`${area.data.title} - Research Lab`}>
@@ -86,6 +95,7 @@ const assignedTeamMembers = allTeamMembers
                   }
                 </div>
                 <h3>{member.data.name}</h3>
+                {area.data.leads?.includes(member.slug) && <p class="lead-label">Sub-Group Lead</p>}
                 <p class="team-role">{member.data.role}</p>
               </a>
             );
@@ -347,6 +357,13 @@ const assignedTeamMembers = allTeamMembers
   .team-role {
     color: var(--text-light);
     font-size: 0.9rem;
+  }
+
+  .lead-label {
+    color: var(--text-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
   }
 
   .publications-section {

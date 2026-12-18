@@ -2,7 +2,7 @@
 name: "Dr. Benjamin Schröder"
 role: "Senior Researcher"
 email: "bschroe4@gwdg.de"
-order: 11
+order: 3
 image: /images/benjamin-schroeder.jpg
 locations: ["de"]
 researchAreas:

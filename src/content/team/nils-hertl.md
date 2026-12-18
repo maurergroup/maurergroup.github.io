@@ -2,7 +2,7 @@
 name: "Dr. Nils Hertl"
 role: "Postdoctoral Research Fellow and Sub-Group Leader"
 email: "Nils.Hertl@warwick.ac.uk"
-order: 10
+order: 4
 image: /images/nils-hertl.jpg
 locations: ["de"]
 researchAreas:
