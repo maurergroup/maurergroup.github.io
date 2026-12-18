@@ -2,7 +2,7 @@
 name: "Dr. Danjo De Chavez"
 role: "Marie Curie Postdoctoral Fellow and Sub-Group Leader"
 email: "danjo.de-chavez@warwick.ac.uk"
-order: 14
+order: 4
 image: /images/danjo-de-chavez.jpg
 locations: ["uk"]
 researchAreas:

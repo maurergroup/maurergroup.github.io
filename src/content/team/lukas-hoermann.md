@@ -2,7 +2,7 @@
 name: "Dr. Lukas Hoermann"
 role: "Postdoctoral Researcher and Sub-Group Leader"
 email: "lukas.hoermann@univie.ac.at"
-order: 11
+order: 4
 image: /images/lukas-hoermann.jpg
 locations: ["at"]
 researchAreas:

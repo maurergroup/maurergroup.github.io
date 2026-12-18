@@ -119,6 +119,18 @@ collections:
         type: number
         required: true
 
+      - name: aliases
+        label: Included Research Area Slugs
+        type: string
+        list: true
+        help: Members tagged with these researchAreas slugs also appear on this area's page (e.g., machine-learning).
+
+      - name: leads
+        label: Sub-Group Leads
+        type: string
+        list: true
+        help: Team member file names without .md (e.g., danjo-de-chavez). Shown first on this area's page.
+
       - name: heroVideo
         label: Hero Video
         type: string

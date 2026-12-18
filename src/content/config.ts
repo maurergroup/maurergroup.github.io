@@ -49,7 +49,9 @@ const researchCollection = defineCollection({
     title: z.string(),
     description: z.string(),
     order: z.number(),
-    image: z.string().optional()
+    image: z.string().optional(),
+    leads: z.array(z.string()).optional(), // Team member slugs shown first on this area's page
+    aliases: z.array(z.string()).optional() // Extra researchAreas slugs whose members also appear on this page
   })
 });
 
@@ -103,4 +105,4 @@ export const collections = {
   'software': softwareCollection,
   'opportunities': opportunitiesCollection,
   'theses': thesesCollection
-};
+};
